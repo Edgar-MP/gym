@@ -1,0 +1,222 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #d8dde5;
+  --text: #17202a;
+  --muted: #596579;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.65rem 0.9rem;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+button.secondary {
+  color: var(--text);
+  background: #e9edf3;
+}
+
+button.secondary:hover {
+  background: #dfe5ed;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 1rem;
+  width: min(1220px, calc(100vw - 2rem));
+  margin: 1rem auto;
+  min-height: calc(100vh - 2rem);
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.chat-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.3rem;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.message {
+  max-width: 760px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  white-space: pre-wrap;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: #eef8f6;
+}
+
+.message.assistant {
+  align-self: flex-start;
+  background: #fff;
+}
+
+.composer,
+.photo-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.composer {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+textarea,
+input[type="file"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.7rem;
+  background: #fff;
+}
+
+.side-panel {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.side-panel section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.proposals {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.proposal {
+  display: grid;
+  gap: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.proposal pre {
+  max-height: 180px;
+  margin: 0;
+  overflow: auto;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.plan-summary {
+  display: grid;
+  gap: 0.6rem;
+  color: var(--text);
+}
+
+.plan-summary p,
+.plan-summary ul {
+  margin: 0;
+}
+
+.plan-summary ul {
+  padding-left: 1.1rem;
+}
+
+.plan-day {
+  display: grid;
+  gap: 0.35rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.6rem;
+}
+
+.plan-day h3,
+.plan-summary h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.plan-day span {
+  color: var(--muted);
+}
+
+.proposal-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .composer {
+    grid-template-columns: 1fr;
+  }
+}

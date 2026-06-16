@@ -1,0 +1,16 @@
+.git
+.agents
+.codex
+.codegraph
+.venv
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+test.db
+test_uploads/
+uploads/*
+!uploads/.gitkeep

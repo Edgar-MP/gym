@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gym AI Coach</title>
+    <link rel="stylesheet" href="/web/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel chat-panel">
+        <header>
+          <h1>Gym AI Coach</h1>
+          <button id="todayBtn" type="button">Entreno de hoy</button>
+        </header>
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="composer">
+          <textarea id="chatInput" rows="3" placeholder="Ej: He comido arroz con pollo, 750 kcal, 45g proteína..."></textarea>
+          <button type="submit">Enviar</button>
+        </form>
+      </section>
+
+      <aside class="panel side-panel">
+        <section>
+          <h2>Foto de comida</h2>
+          <form id="photoForm" class="photo-form">
+            <input id="photoInput" type="file" accept="image/*" />
+            <textarea id="photoNotes" rows="3" placeholder="Notas o macros de etiqueta"></textarea>
+            <button type="submit">Analizar foto</button>
+          </form>
+        </section>
+        <section>
+          <h2>Propuestas pendientes</h2>
+          <div id="proposals" class="proposals"></div>
+        </section>
+      </aside>
+    </main>
+    <script src="/web/app.js"></script>
+  </body>
+</html>
+

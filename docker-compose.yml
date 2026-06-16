@@ -1,0 +1,41 @@
+services:
+  api:
+    build: .
+    environment:
+      APP_NAME: Gym AI Coach
+      ENVIRONMENT: local
+      DATABASE_URL: postgresql+psycopg://gym:gym@postgres:5432/gym
+      AUTO_CREATE_TABLES: "true"
+      UPLOAD_DIR: uploads
+      LOCAL_TIMEZONE: Europe/Madrid
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      VISION_MODEL: ${VISION_MODEL:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: gym
+      POSTGRES_USER: gym
+      POSTGRES_PASSWORD: gym
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gym -d gym"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
